@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "title": "Nhật ký Sáng tạo Toán học cùng AI",
+  "subtitle": "Sách sống — hỏi đáp AI thực tế, kiểm chứng bằng Lean, đóng gói thành Research Capital",
+  "author": "S.S. DUYMT",
+  "year": "2026",
+  "tagline": "Truyền hình thực tế của tư duy toán học thời AI",
+  "preface": "Cuốn sách này không kể lại một kết quả. Nó *ghi hình* một quá trình.\n\nMỗi phiên làm việc là một tập phim: tôi đặt câu hỏi cho GPT, cho Claude; tôi chép nguyên văn câu trả lời; tôi đánh dấu chỗ đúng, chỗ sai, chỗ AI đoán mò; rồi tôi đưa phần quan trọng nhất cho một vị giám khảo không biết nể nang — trình kiểm chứng **Lean**. Cái gì qua được Lean thì được đóng gói thành **Research Capital** — vốn nghiên cứu có thể tái sử dụng.\n\nCác em sẽ thấy ở đây cả những lần thất bại. Một tên bổ đề bịa ra. Một công thức đẹp nhưng sai. Một chứng minh còn dang dở với chữ `sorry`. Tôi giữ chúng lại có chủ ý, vì như Pólya đã dạy, người học toán học được nhiều nhất từ *con đường* đi tới lời giải chứ không phải từ lời giải [@polya].\n\nSách này sống: các phiên mới được thêm liên tục. Hãy đọc như đọc một cuốn sách, nhưng hãy quay lại như quay lại một kênh truyền hình.",
+  "prefaceSign": "— S.S. DUYMT",
+  "howto": "Mỗi **phiên** mở đầu bằng một thẻ hồ sơ: ngày, các mô hình AI tham gia, kết quả, trạng thái Lean và mã RC (nếu có).\n\n- **Khung Prompt** — câu hỏi nguyên văn của tác giả gửi cho AI. Bấm *Sao chép* để tự thử lại với AI của bạn.\n- **Khung Phản hồi** — câu trả lời của AI, kèm dấu đánh giá của tác giả: *Đúng*, *Sai*, *Đúng một phần*, *Chưa kiểm*.\n- **Khung Lean** — mã gửi cho trình kiểm chứng và nhật ký biên dịch: ✓ thành công, ✗ lỗi, ⚠ còn `sorry` [@lean4; @mathlib].\n- **Khung đỏ** — thất bại và bài học rút ra. Đây là phần quý nhất của cuốn sách.\n- **Ấn RC** — một kết quả đã được đóng gói thành Research Capital.\n\nLật trang bằng phím ← →, vuốt trên điện thoại, hoặc dùng thanh trượt phía dưới. Bấm *Mục lục* để nhảy tới một phiên; phiên có nhãn **MỚI** vừa được cập nhật.",
+  "rcIntro": "**Research Capital (RC)** là một gói kết quả nghiên cứu được niêm phong để người khác có thể kiểm tra và tái sử dụng: phát biểu toán học, chứng minh, mã Lean đã kiểm chứng, chuỗi prompt đã sinh ra nó, hình vẽ và lịch sử commit trên GitHub. Sổ cái dưới đây liệt kê mọi RC xuất hiện trong sách.",
+  "colophon": "*Nhật ký Sáng tạo Toán học cùng AI* — sách sống.\nTác giả: S.S. DUYMT.\nBản web được cập nhật liên tục; mỗi lần cập nhật là một commit công khai trên GitHub.\nCông thức hiển thị bằng KaTeX; mã Lean được kiểm chứng ngoài sách và chép lại nguyên văn.\n© 2026 S.S. DUYMT.",
+  "repoUrl": "https://github.com/maitheduy/AImath",
+  "updated": "2026-12-03T04:00:00.000Z"
+ },
+ "parts": [
+  {
+   "id": "p1",
+   "title": "Học cách hỏi",
+   "intro": "Phần mở đầu ghi lại những phiên đầu tiên: học cách đặt câu hỏi cho AI, học cách nghi ngờ câu trả lời, và học cách để Lean làm trọng tài.\n\n*Ghi chú: ba phiên trong sách hiện là **phiên mẫu** để minh hoạ định dạng (mã commit là giả). Tác giả thay chúng bằng phiên thật trong Bàn viết.*"
+  },
+  {
+   "id": "p2",
+   "title": "Khi AI sai",
+   "intro": "Một nhật ký trung thực phải ghi cả những lần AI sai một cách tự tin. Chính ở đó người học thấy rõ nhất vai trò không thể thay thế của phán đoán con người."
+  }
+ ],
+ "sessions": [
+  {
+   "id": "s1",
+   "part": "p1",
+   "title": "√2 vô tỉ: từ lời giải của GPT đến một dòng Lean",
+   "date": "2026-12-01",
+   "updated": "2026-12-01T09:00:00.000Z",
+   "models": [
+    "GPT-5",
+    "Claude Opus 5.5"
+   ],
+   "status": "ok",
+   "lean": "pass",
+   "rc": "",
+   "tags": [
+    "số vô tỉ",
+    "Mathlib",
+    "mẫu"
+   ],
+   "github": "",
+   "goal": "Kiểm tra xem AI có dẫn được từ chứng minh cổ điển trên giấy tới một phát biểu được Lean chấp nhận hay không.",
+   "steps": [
+    {
+     "id": "a1",
+     "type": "prompt",
+     "to": "GPT-5",
+     "attempt": 1,
+     "text": "Hãy chứng minh $\\sqrt{2}$ là số vô tỉ theo cách học sinh lớp 9 hiểu được. Sau đó viết phát biểu và chứng minh tương ứng trong Lean 4 + Mathlib."
+    },
+    {
+     "id": "a2",
+     "type": "response",
+     "model": "GPT-5",
+     "verdict": "partial",
+     "text": "Giả sử $\\sqrt{2}=\\dfrac{p}{q}$ với $p,q$ nguyên dương, phân số tối giản. Bình phương hai vế:\n$$p^2 = 2q^2.$$\nVậy $p^2$ chẵn nên $p$ chẵn, đặt $p=2k$. Thay vào: $4k^2=2q^2$, tức $q^2=2k^2$, nên $q$ cũng chẵn. Cả $p$ và $q$ cùng chẵn — mâu thuẫn với giả thiết tối giản.\n\nTrong Lean 4:\n```lean\ntheorem sqrt2_irrational : Irrational (Real.sqrt 2) := by\n  exact sqrt_two_irrational\n```",
+     "remark": "Chứng minh trên giấy đúng và sạch. Nhưng tên bổ đề trong Lean là do mô hình *đoán* — phải kiểm chứng."
+    },
+    {
+     "id": "a3",
+     "type": "lean",
+     "result": "fail",
+     "version": "Lean 4 · Mathlib (mẫu)",
+     "file": "",
+     "code": "import Mathlib\n\ntheorem sqrt2_irrational : Irrational (Real.sqrt 2) := by\n  exact sqrt_two_irrational",
+     "log": "error: unknown identifier 'sqrt_two_irrational'"
+    },
+    {
+     "id": "a4",
+     "type": "note",
+     "kind": "fail",
+     "title": "Thất bại thứ nhất: AI bịa tên bổ đề",
+     "text": "Đây là kiểu lỗi phổ biến nhất khi dùng AI với Lean: một cái tên *nghe rất hợp lý* nhưng không tồn tại. Bài học: luôn gửi lại thông báo lỗi nguyên văn, hoặc dùng `exact?` để Lean tự tìm bổ đề."
+    },
+    {
+     "id": "a5",
+     "type": "prompt",
+     "to": "Claude Opus 5.5",
+     "attempt": 2,
+     "text": "Lean báo: `unknown identifier 'sqrt_two_irrational'`. Hãy sửa, và giải thích bạn tìm tên bổ đề đúng bằng cách nào."
+    },
+    {
+     "id": "a6",
+     "type": "response",
+     "model": "Claude Opus 5.5",
+     "verdict": "ok",
+     "text": "Tên trong Mathlib là `irrational_sqrt_two`. Quy ước đặt tên của Mathlib đọc theo *kết luận*: tính chất (`irrational`) đứng trước, đối tượng (`sqrt_two`) đứng sau. Khi không chắc, viết `exact?` để Lean tự tìm trong thư viện.\n```lean\ntheorem sqrt2_irrational : Irrational (Real.sqrt 2) :=\n  irrational_sqrt_two\n```",
+     "remark": "Đúng. Giá trị nằm ở phần giải thích quy ước đặt tên — đó là kiến thức dùng lại được."
+    },
+    {
+     "id": "a7",
+     "type": "lean",
+     "result": "pass",
+     "version": "Lean 4 · Mathlib (mẫu)",
+     "file": "",
+     "code": "import Mathlib\n\ntheorem sqrt2_irrational : Irrational (Real.sqrt 2) :=\n  irrational_sqrt_two",
+     "log": "Biên dịch xong: không lỗi, không còn sorry."
+    },
+    {
+     "id": "a8",
+     "type": "commit",
+     "repo": "maitheduy/AImath",
+     "hash": "a1b2c3d",
+     "message": "Phiên 01: √2 vô tỉ — Lean kiểm chứng (mẫu)",
+     "url": ""
+    },
+    {
+     "id": "a9",
+     "type": "note",
+     "kind": "insight",
+     "title": "Hai mô hình, hai vai",
+     "text": "GPT-5 dựng trực giác, Claude sửa phần hình thức. Cái được ghi lại không chỉ là kết quả mà là *con đường*: một lần sai có lý do, một lần sửa có phương pháp."
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "part": "p1",
+   "title": "Tổng các số lẻ: từ hình thước thợ đến quy nạp trong Lean",
+   "date": "2026-12-02",
+   "updated": "2026-12-02T09:00:00.000Z",
+   "models": [
+    "Claude Opus 5.5"
+   ],
+   "status": "ok",
+   "lean": "pass",
+   "rc": "RC-0001",
+   "tags": [
+    "quy nạp",
+    "tổng hữu hạn",
+    "mẫu"
+   ],
+   "github": "",
+   "goal": "Đi từ một hình vẽ (thẩm mỹ) tới một định lý được Lean kiểm chứng, và đóng gói thành RC đầu tiên.",
+   "steps": [
+    {
+     "id": "b1",
+     "type": "note",
+     "kind": "idea",
+     "title": "Ý tưởng xuất phát",
+     "text": "Xếp các số lẻ $1, 3, 5, \\dots$ thành những hình thước thợ lồng nhau — chúng luôn ghép thành một hình vuông."
+    },
+    {
+     "id": "b2",
+     "type": "figure",
+     "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20244%20244%22%20width%3D%22244%22%20height%3D%22244%22%3E%3Crect%20width%3D%22244%22%20height%3D%22244%22%20fill%3D%22%23fffdf7%22/%3E%3Crect%20x%3D%2220%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%231f4e79%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%2235.5%22%20y%3D%22211.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E1%3C/text%3E%3Crect%20x%3D%2220%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%23c0843a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%23c0843a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%23c0843a%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%2269.5%22%20y%3D%22177.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E3%3C/text%3E%3Crect%20x%3D%2220%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232c6a3b%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232c6a3b%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232c6a3b%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232c6a3b%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232c6a3b%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%22103.5%22%20y%3D%22143.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E5%3C/text%3E%3Crect%20x%3D%2220%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%239b2b22%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%22137.5%22%20y%3D%22109.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E7%3C/text%3E%3Crect%20x%3D%22156%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22156%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22156%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22156%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22156%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%235b4a8a%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%22171.5%22%20y%3D%2275.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E9%3C/text%3E%3Crect%20x%3D%22190%22%20y%3D%22190%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22190%22%20y%3D%22156%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22190%22%20y%3D%22122%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22190%22%20y%3D%2288%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22122%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22156%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22190%22%20y%3D%2254%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Crect%20x%3D%22190%22%20y%3D%2220%22%20width%3D%2231%22%20height%3D%2231%22%20rx%3D%224%22%20fill%3D%22%232a7f8f%22%20fill-opacity%3D%220.85%22/%3E%3Ctext%20x%3D%22205.5%22%20y%3D%2241.0%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-weight%3D%22bold%22%3E11%3C/text%3E%3C/svg%3E",
+     "width": 62,
+     "caption": "Mỗi số lẻ $2k+1$ là một thước thợ bọc quanh hình vuông $k\\times k$."
+    },
+    {
+     "id": "b3",
+     "type": "prompt",
+     "to": "Claude Opus 5.5",
+     "attempt": 1,
+     "text": "Nhìn hình thước thợ, hãy phát biểu định lý về $\\sum_{i<n}(2i+1)$, chứng minh bằng quy nạp, rồi viết bản Lean 4 dùng `Finset.range`."
+    },
+    {
+     "id": "b4",
+     "type": "response",
+     "model": "Claude Opus 5.5",
+     "verdict": "partial",
+     "text": "**Định lý.** Với mọi $n\\in\\mathbb N$,\n$$\\sum_{i=0}^{n-1}(2i+1)=n^2.$$\n**Quy nạp.** Với $n=0$ hai vế bằng $0$. Giả sử đúng với $k$; khi đó\n$$\\sum_{i=0}^{k}(2i+1)=k^2+2k+1=(k+1)^2.$$\n```lean\ntheorem sum_odd (n : ℕ) :\n    ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2 := by\n  induction n with\n  | zero => simp\n  | succ k ih =>\n    rw [Finset.sum_range_succ, ih]\n    omega\n```",
+     "remark": "Toán đúng. Bước cuối dùng `omega` là đáng ngờ: biểu thức có $k^2$."
+    },
+    {
+     "id": "b5",
+     "type": "lean",
+     "result": "fail",
+     "version": "Lean 4 · Mathlib (mẫu)",
+     "file": "",
+     "code": "import Mathlib\n\ntheorem sum_odd (n : ℕ) :\n    ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2 := by\n  induction n with\n  | zero => simp\n  | succ k ih =>\n    rw [Finset.sum_range_succ, ih]\n    omega",
+     "log": "error: omega could not prove the goal\n(nhật ký rút gọn)"
+    },
+    {
+     "id": "b6",
+     "type": "note",
+     "kind": "lesson",
+     "title": "Tác giả tự sửa",
+     "text": "`omega` chỉ giải số học *tuyến tính* trên số nguyên và số tự nhiên; $k^2$ là phi tuyến. Mục tiêu còn lại $k^2+(2k+1)=(k+1)^2$ là một đồng nhất thức đa thức — đúng việc của `ring`."
+    },
+    {
+     "id": "b7",
+     "type": "lean",
+     "result": "pass",
+     "version": "Lean 4 · Mathlib (mẫu)",
+     "file": "",
+     "code": "import Mathlib\n\ntheorem sum_odd (n : ℕ) :\n    ∑ i ∈ Finset.range n, (2 * i + 1) = n ^ 2 := by\n  induction n with\n  | zero => simp\n  | succ k ih =>\n    rw [Finset.sum_range_succ, ih]\n    ring",
+     "log": "Biên dịch xong: không lỗi, không còn sorry."
+    },
+    {
+     "id": "b8",
+     "type": "rc",
+     "rcid": "RC-0001",
+     "status": "sealed",
+     "url": "",
+     "title": "Định lý tổng các số lẻ",
+     "text": "Gói đầy đủ đầu tiên của nhật ký: từ hình vẽ tới mã Lean đã kiểm chứng.",
+     "items": "Phát biểu: $\\sum_{i<n}(2i+1)=n^2$\nChứng minh quy nạp trên giấy\nMã Lean 4 đã kiểm chứng: `sum_odd`\nChuỗi prompt: 1 câu hỏi, 1 lần tác giả tự sửa\nHình minh hoạ thước thợ"
+    },
+    {
+     "id": "b9",
+     "type": "commit",
+     "repo": "maitheduy/AImath",
+     "hash": "e4f5a6b",
+     "message": "Phiên 02: tổng số lẻ — RC-0001 (mẫu)",
+     "url": ""
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "part": "p2",
+   "title": "Lập phương các số lẻ: cái bẫy của sự tương tự",
+   "date": "2026-12-03",
+   "updated": "2026-12-03T04:00:00.000Z",
+   "models": [
+    "GPT-5",
+    "Claude Opus 5.5"
+   ],
+   "status": "partial",
+   "lean": "sorry",
+   "rc": "RC-0002",
+   "tags": [
+    "phỏng đoán",
+    "tương tự",
+    "mẫu"
+   ],
+   "github": "",
+   "goal": "Xem AI phản ứng thế nào khi được mời tổng quát hoá một kết quả đẹp.",
+   "steps": [
+    {
+     "id": "c1",
+     "type": "prompt",
+     "to": "GPT-5",
+     "attempt": 1,
+     "text": "Biết $1+3+\\dots+(2n-1)=n^2$. Hãy tìm công thức cho $1^3+3^3+\\dots+(2n-1)^3$."
+    },
+    {
+     "id": "c2",
+     "type": "response",
+     "model": "GPT-5",
+     "verdict": "wrong",
+     "text": "Theo tính tương tự tự nhiên: tổng các số lẻ cho $n^2$, nên tổng lập phương các số lẻ cho\n$$1^3+3^3+\\dots+(2n-1)^3=n^4.$$",
+     "remark": "Sai. Câu trả lời tự tin, không kèm một phép thử nào."
+    },
+    {
+     "id": "c3",
+     "type": "note",
+     "kind": "fail",
+     "title": "Thẩm mỹ đánh lừa phán đoán",
+     "text": "Thử với $n=2$: $1+27=28\\neq 16=2^4$. Mô hình đã chọn *vẻ đẹp đối xứng* thay vì kiểm tra một trường hợp nhỏ. Với học trò: trước khi tin một công thức, hãy thử $n=1,2,3$."
+    },
+    {
+     "id": "c4",
+     "type": "prompt",
+     "to": "Claude Opus 5.5",
+     "attempt": 2,
+     "text": "Công thức $n^4$ sai ở $n=2$. Hãy lập bảng giá trị với $n=1,\\dots,5$, đoán công thức, rồi chứng minh."
+    },
+    {
+     "id": "c5",
+     "type": "response",
+     "model": "Claude Opus 5.5",
+     "verdict": "ok",
+     "text": "| $n$ | 1 | 2 | 3 | 4 | 5 |\n|---|---|---|---|---|---|\n| Tổng | 1 | 28 | 153 | 496 | 1225 |\n| $n^2(2n^2-1)$ | 1 | 28 | 153 | 496 | 1225 |\n\nPhỏng đoán: $\\displaystyle\\sum_{i=0}^{n-1}(2i+1)^3=n^2(2n^2-1)$. Chứng minh quy nạp: bước chuyển cần\n$$n^2(2n^2-1)+(2n+1)^3=(n+1)^2\\bigl(2(n+1)^2-1\\bigr),$$\nkhai triển hai vế đều bằng $2n^4+8n^3+11n^2+6n+1$.",
+     "remark": "Đúng; tác giả đã kiểm lại bảng và phép khai triển bằng tay."
+    },
+    {
+     "id": "c6",
+     "type": "lean",
+     "result": "sorry",
+     "version": "Lean 4 · Mathlib (mẫu)",
+     "file": "",
+     "code": "import Mathlib\n\n-- Tránh phép trừ trên ℕ: viết n²(2n²−1) thành 2n⁴ = S + n²\ntheorem sum_odd_cubes (n : ℕ) :\n    ∑ i ∈ Finset.range n, (2 * i + 1) ^ 3 + n ^ 2 = 2 * n ^ 4 := by\n  induction n with\n  | zero => simp\n  | succ k ih =>\n    rw [Finset.sum_range_succ]\n    sorry",
+     "log": "warning: declaration uses 'sorry'"
+    },
+    {
+     "id": "c7",
+     "type": "note",
+     "kind": "question",
+     "title": "Câu hỏi mở cho phiên sau",
+     "text": "Hoàn tất bước quy nạp: cần dùng giả thiết `ih` để thay tổng cũ. Độc giả thử trước khi đọc phiên tiếp theo: một dòng là đủ."
+    },
+    {
+     "id": "c8",
+     "type": "rc",
+     "rcid": "RC-0002",
+     "status": "draft",
+     "url": "",
+     "title": "Tổng lập phương các số lẻ",
+     "text": "RC đang mở: phát biểu và chứng minh trên giấy đã xong, mã Lean còn `sorry`.",
+     "items": "Phát biểu: $\\sum_{i<n}(2i+1)^3=n^2(2n^2-1)$\nBảng kiểm $n\\le 5$\nPhản ví dụ cho phỏng đoán sai $n^4$\nMã Lean: chưa hoàn tất"
+    }
+   ]
+  }
+ ],
+ "refs": [
+  {
+   "key": "polya",
+   "text": "G. Pólya, *How to Solve It*, Princeton University Press, 1945.",
+   "url": ""
+  },
+  {
+   "key": "lean4",
+   "text": "L. de Moura, S. Ullrich, *The Lean 4 Theorem Prover and Programming Language*, CADE-28, 2021.",
+   "url": "https://lean-lang.org"
+  },
+  {
+   "key": "mathlib",
+   "text": "The mathlib Community, *The Lean Mathematical Library*, CPP 2020.",
+   "url": "https://leanprover-community.github.io"
+  }
+ ]
+}
